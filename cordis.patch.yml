@@ -1,0 +1,7 @@
+# Skill Hub bundle patch: one loader row.
+# The row loads this package's `main` (index.js) as the host half; `dsh.client`
+# in package.json makes the web app load `./client` as the browser half.
+
+- insert:
+    - id: skill-hub
+      name: 'dsh-skill-hub'
