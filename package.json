@@ -1,6 +1,6 @@
 {
   "name": "dsh-skill-hub",
-  "version": "0.4.0",
+  "version": "0.4.1",
   "private": true,
   "description": "DeepSeek Harness sidebar panel that inventories local Agent Skills, matches them against the live session catalog, and manages install, relocation and removal.",
   "repository": {

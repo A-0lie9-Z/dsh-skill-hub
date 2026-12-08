@@ -106,11 +106,11 @@ window.__ModuleLoader__.load({
       '  --sh-success:var(--dsw-alias-state-success-primary,#16a34a);',
       '  --sh-warn:var(--dsw-alias-state-warn-primary,#d97706);',
       '  --sh-idle:var(--dsw-alias-state-idle-primary,#94a3b8);',
-      '  width:100%;height:100%;box-sizing:border-box;overflow:auto;',
+      '  width:100%;height:100%;box-sizing:border-box;display:flex;flex-direction:column;overflow:hidden;min-height:0;',
       '  padding:20px 24px 28px;background:var(--sh-bg);color:var(--sh-text);',
       '  font-family:ui-sans-serif,system-ui,-apple-system,"Segoe UI","Microsoft YaHei",sans-serif;',
       '}',
-      '.sh-header{display:flex;align-items:center;gap:8px;margin:0 0 14px;flex-wrap:wrap;}',
+      '.sh-header{display:flex;align-items:center;gap:8px;margin:0 0 14px;flex-wrap:wrap;flex:none;}',
       '.sh-title{font-size:16px;font-weight:650;letter-spacing:.01em;margin:0;}',
       '.sh-title-badge{font-size:11px;font-weight:600;color:var(--sh-text-2);border:1px solid var(--sh-border);',
       '  border-radius:999px;padding:1px 8px;background:var(--sh-layer);}',
@@ -135,7 +135,7 @@ window.__ModuleLoader__.load({
       '.sh-card-summary .sh-green{color:var(--sh-success);font-weight:700;}',
       '.sh-summary-note{margin-left:auto;font-size:10.5px;color:var(--sh-text-2);opacity:.7;}',
       '.sh-filter-card{border:1px solid var(--sh-border);background:linear-gradient(135deg,color-mix(in srgb,var(--sh-brand) 5%,var(--sh-layer)),var(--sh-layer) 60%);border-radius:12px;',
-      '  padding:12px 14px;margin:0 0 16px;box-sizing:border-box;}',
+      '  padding:12px 14px;margin:0 0 16px;box-sizing:border-box;flex:none;}',
       '.sh-filter-row{display:flex;align-items:center;gap:10px;min-height:30px;}',
       '.sh-filter-row + .sh-filter-row{margin-top:6px;padding-top:6px;border-top:1px dashed var(--sh-border);}',
       '.sh-filter-label{flex:none;width:30px;font-size:11px;font-weight:600;color:var(--sh-text-2);letter-spacing:.04em;}',
@@ -159,6 +159,7 @@ window.__ModuleLoader__.load({
       '.sh-input.path{flex:1;min-width:160px;}',
       '.sh-input.label{width:110px;}',
       '.sh-manage-error{font-size:11px;color:var(--sh-warn);}',
+      '.sh-body{flex:1 1 auto;min-height:0;display:flex;flex-direction:column;overflow:auto;}',
       '.sh-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,248px),1fr));gap:10px;align-items:start;}',
       '.sh-skill-card{border:1px solid var(--sh-border);background:var(--sh-layer);border-radius:10px;',
       '  padding:11px 13px;cursor:pointer;display:flex;flex-direction:column;gap:5px;box-sizing:border-box;',
@@ -212,10 +213,11 @@ window.__ModuleLoader__.load({
       '.sh-actions .sh-btn.tiny{padding:2px 7px;font-size:10.5px;}',
       '.sh-session-note{margin-top:auto;padding-top:7px;border-top:1px dashed var(--sh-border);',
       '  font-size:10.5px;color:var(--sh-text-2);opacity:.85;}',
-      '.sh-layout{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:16px;align-items:start;}',
-      '.sh-inspector{position:sticky;top:0;box-sizing:border-box;border:1px solid var(--sh-border);',
+      '.sh-layout{display:grid;grid-template-columns:minmax(0,1fr) 300px;grid-template-rows:minmax(0,1fr);gap:16px;align-items:stretch;flex:1;min-height:0;overflow:hidden;}',
+      '.sh-list{min-height:0;overflow-y:auto;overscroll-behavior:contain;padding-right:4px;scrollbar-gutter:stable;}',
+      '.sh-inspector{box-sizing:border-box;border:1px solid var(--sh-border);',
       '  background:var(--sh-layer);border-radius:10px;padding:12px 13px;display:flex;flex-direction:column;gap:7px;',
-      '  font-size:11px;line-height:1.55;color:var(--sh-text-2);max-height:calc(100vh - 140px);overflow:auto;',
+      '  font-size:11px;line-height:1.55;color:var(--sh-text-2);height:100%;min-height:0;overflow-y:auto;',
       '  word-break:break-word;}',
       '.sh-inspector .sh-tip-title{font-size:13px;font-weight:650;color:var(--sh-text);margin:0;}',
       '.sh-inspector b{color:var(--sh-text);font-weight:600;}',
@@ -224,8 +226,9 @@ window.__ModuleLoader__.load({
       '.sh-inspector .sh-inspector-empty{color:var(--sh-text-2);opacity:.75;}',
       '.sh-skill-card.sh-inspecting{border-color:var(--sh-brand);',
       '  box-shadow:0 0 0 1px color-mix(in srgb,var(--sh-brand) 45%,transparent);}',
-      '@media (max-width:860px){.sh-layout{grid-template-columns:minmax(0,1fr);}',
-      '  .sh-inspector{position:static;order:-1;max-height:none;}}',
+      '@media (max-width:860px){.sh-layout{display:flex;flex-direction:column;}',
+      '  .sh-list{flex:1 1 auto;}',
+      '  .sh-inspector{order:2;flex:none;height:auto;max-height:36vh;overflow-y:auto;}}',
       '.sh-btn.danger{color:var(--sh-warn);border-color:color-mix(in srgb,var(--sh-warn) 35%,var(--sh-border));}',
       '.sh-btn.danger:hover:not(:disabled){background:color-mix(in srgb,var(--sh-warn) 10%,transparent);border-color:var(--sh-warn);color:var(--sh-warn);}',
       '.sh-modal-backdrop{position:fixed;inset:0;z-index:60;background:rgba(15,23,42,.42);display:flex;',
@@ -268,7 +271,7 @@ window.__ModuleLoader__.load({
       '  border-radius:10px;padding:8px 14px;font-size:12px;box-shadow:0 10px 30px rgba(15,23,42,.18);',
       '  display:flex;align-items:center;gap:8px;}',
       '.sh-toast.bad{border-color:color-mix(in srgb,var(--sh-warn) 45%,var(--sh-border));}',
-      '.sh-meta{margin-top:16px;font-size:10.5px;color:var(--sh-text-2);display:flex;gap:12px;flex-wrap:wrap;}',
+      '.sh-meta{flex:none;margin-top:16px;font-size:10.5px;color:var(--sh-text-2);display:flex;gap:12px;flex-wrap:wrap;}',
     ].join('\n');
 
     function ensureCss() {
@@ -1570,29 +1573,33 @@ window.__ModuleLoader__.load({
           { className: 'sh-layout' },
           h(
             'div',
-            { className: 'sh-grid' },
-            sorted.map(function (skill) {
-              return h(SkillCard, {
-                key: skill.id,
-                skill: skill,
-                inspecting: Boolean(inspected && inspected.id === skill.id),
-                onToggle: function (target) {
-                  setInspectId(function (current) {
-                    return current === target.id ? '' : target.id;
-                  });
-                },
-                shareRoot: shareRoot,
-                onShare: function (target) {
-                  setDialog({ kind: 'transfer', skill: target, defaultTarget: shareRoot });
-                },
-                onTransfer: function (target) {
-                  setDialog({ kind: 'transfer', skill: target, defaultTarget: '' });
-                },
-                onUninstall: function (target) {
-                  setDialog({ kind: 'uninstall', skill: target });
-                },
-              });
-            }),
+            { className: 'sh-list' },
+            h(
+              'div',
+              { className: 'sh-grid' },
+              sorted.map(function (skill) {
+                return h(SkillCard, {
+                  key: skill.id,
+                  skill: skill,
+                  inspecting: Boolean(inspected && inspected.id === skill.id),
+                  onToggle: function (target) {
+                    setInspectId(function (current) {
+                      return current === target.id ? '' : target.id;
+                    });
+                  },
+                  shareRoot: shareRoot,
+                  onShare: function (target) {
+                    setDialog({ kind: 'transfer', skill: target, defaultTarget: shareRoot });
+                  },
+                  onTransfer: function (target) {
+                    setDialog({ kind: 'transfer', skill: target, defaultTarget: '' });
+                  },
+                  onUninstall: function (target) {
+                    setDialog({ kind: 'uninstall', skill: target });
+                  },
+                });
+              }),
+            ),
           ),
           h(SkillInspector, { skill: inspected }),
         );
@@ -1661,7 +1668,7 @@ window.__ModuleLoader__.load({
         { className: 'sh-root' },
         toolbar,
         filterCard,
-        body,
+        h('div', { className: 'sh-body' }, body),
         meta,
         overlay,
         toast ? h('div', { className: 'sh-toast' + (toast.bad ? ' bad' : '') }, toast.text) : null,
